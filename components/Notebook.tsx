@@ -801,7 +801,7 @@ export default function Notebook() {
     const v = view(), z = cam.current.z;
     const below = (document.querySelector(".tutor")?.getBoundingClientRect().bottom ?? 0) - (canvasRef.current?.getBoundingClientRect().top ?? 0) + 24;
     // the heading gives the tutor ink to anchor its first question to; low enough that the reply card won't cover it
-    setItems([{ id: uid(), kind: "write", x: v.x + 48 / z, y: v.y + Math.max(270, below) / z, w: Math.min(620, v.w * z - 96) / z, h: 46 / z, text: topic, color: INKS[1], born: Date.now() }], false);
+    setItems([{ id: uid(), kind: "write", x: v.x + 48 / z, y: v.y + Math.max(340, below) / z, w: Math.min(620, v.w * z - 96) / z, h: 46 / z, text: topic, color: INKS[1], born: Date.now() }], false);
     setTimeout(() => ask({ trigger: "typed", text: `I want to study "${topic}" (${subject}). Explain the key idea in two or three sentences, then write one practice question below the heading for me to try. Don't solve it.`, label: `Teach me: ${topic}` }), 900);
   };
   const openFromHome = async (id: string) => { setHome(false); if (id !== nbId) { flushSave(); await openNotebook(id); } };

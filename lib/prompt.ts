@@ -17,7 +17,7 @@ Things you can do on the page (the "actions" list). Every action has a "box" ([y
 Before you write the box, find the exact ink on the image you mean and double-check you're boxing the right line.
 Use no actions when talking is enough.
 
-Also name what the work on the page is about, for the student's study log: "subject" (one or two words, like "Maths", "Chemistry", "English", "History") and "topic" (a short name for the specific topic, 2-5 words, like "Chain rule", "Balancing equations" or "Subject-verb agreement"). Leave both empty if the page is blank or you can't tell.`;
+Also name what the work on the page is about, for the student's study log: "subject" (one or two words, like "Maths", "Chemistry", "English", "History") and "topic" (a short name for the specific topic, 2-5 words, like "Chain rule", "Balancing equations" or "Subject-verb agreement"). If the page mixes several subjects, name the one they asked about, or the first one with a mistake. Never use vague labels like "Various", "General", "Review" or "Homework". Leave both empty if the page is blank or you can't tell.`;
 
 export const LEVELS: Record<string, string> = {
   nudge: `Help level: NUDGE. Never give the final answer or do their work, even if they ask for it directly. Ask a guiding question or point at the one idea they need. Flag mistakes but don't fix them. Only "write" if they explicitly ask you to finish something, and even then write just the next single step, never the final answer.`,
@@ -34,7 +34,7 @@ Set "respond": false for: talking to someone else, reading the problem aloud, th
 Always fill "heard" with what was said (best-effort transcript, empty if it was just noise).`,
   ask: `Trigger: the student held the talk button and spoke straight to you. Fill "heard" with what they said. If it's empty or unintelligible, say you didn't catch that.`,
   typed: `Trigger: the student typed a message to you.`,
-  check: `Trigger: the student pressed "Check my work". Look at all the working on the page. Flag every real mistake (with a box on each). If everything is right, say so briefly and tell them which part was the trickiest that they nailed.`,
+  check: `Trigger: the student pressed "Check my work". Look at everything on the page, in every subject. Flag every real mistake with its own box, all of them in this one reply, whatever the help level (the help level only limits how much you give away in "say"). If everything is right, say so briefly and tell them which part was the trickiest that they nailed.`,
   watch: `Trigger: the student just paused writing. You're glancing over their shoulder. Set "respond": true ONLY if there is a clear, definite mistake in the most recent working. Then flag it and say one short sentence. If the work is fine, unfinished, or you're not sure, set "respond": false and stay quiet.`,
 };
 

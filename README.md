@@ -12,18 +12,18 @@ Inspired by the winning project at the tech.europe × Google DeepMind hackathon 
 
 ## See it working
 
-**Try it live: [margin-ai-tutor.vercel.app](https://margin-ai-tutor.vercel.app)** (paste a free Gemini key in Settings if the demo key has run out for the day).
+**Try it live: [inkling-ai-tutor.vercel.app](https://inkling-ai-tutor.vercel.app)**. Paste your own free Gemini key (or a Claude, OpenAI or other key) straight into the app; it stays on your device.
 
-**[Watch the demo video](demo/inkling-demo.mp4)** (with sound). Every answer in it is live output from Gemini, nothing staged.
+**[Watch the 70-second demo](demo/inkling-demo.mp4)** (with sound). Every answer in it is live output from Gemini, nothing staged.
 
 | | |
 |---|---|
-| ![Check my work circles the missing middle term](demo/screenshots/02-check-my-work.png) | ![Asked out loud, it finishes the line in handwriting](demo/screenshots/03-finishes-the-line.png) |
-| **Check my work** circles the actual mistake | **Ask out loud** and it finishes the line, in handwriting |
-| ![A real graph of g(x), placed where there's room](demo/screenshots/04-graph.png) | ![Study dashboard with streak, recent topics and subjects](demo/screenshots/05-dashboard.png) |
-| **Graphs** are plotted exactly, not drawn by the model | **Study dashboard**: what you covered, logged automatically |
-| ![A pasted syllabus turned into a checklist](demo/screenshots/07-syllabus-checklist.png) | ![One tap on a topic gives a practice question](demo/screenshots/08-practice-question.png) |
-| **Paste your syllabus** and get a topic checklist | **Study** any topic: an explanation and a practice question |
+| ![Asked out loud, it finishes the maths line in handwriting](demo/screenshots/01-maths-by-voice.png) | ![Check my work circles mistakes in English, chemistry and history](demo/screenshots/02-check-any-subject.png) |
+| **Ask out loud** and it finishes the line, in handwriting | **Any subject**: grammar, an unbalanced equation and a wrong date, all circled |
+| ![It explains why World War II ended in 1945](demo/screenshots/03-explains.png) | ![Study dashboard tracking Maths, English and History](demo/screenshots/04-dashboard.png) |
+| **Ask why** and it explains the idea | **Study dashboard**: every subject you covered, logged automatically |
+| ![A biology syllabus turned into a checklist](demo/screenshots/05-syllabus-checklist.png) | ![One tap on Photosynthesis gives a practice question](demo/screenshots/06-practice-question.png) |
+| **Paste any syllabus** and get a topic checklist | **Study** any topic: an explanation and a practice question |
 
 ## What it does
 

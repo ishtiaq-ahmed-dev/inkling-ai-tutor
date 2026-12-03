@@ -33,6 +33,10 @@ export function StudyHome({ open, study, notebooks, ai, info, onChange, onClose,
   const [subjectId, setSubjectId] = useState<string | null>(null);
   const [adding, setAdding] = useState(false);
   const root = useRef<HTMLDivElement>(null);
+  // Greetings, weekdays and "2 h ago" depend on the viewer's clock and language, so none of it is rendered on the
+  // server (its clock is UTC). The contents appear the first time the dashboard opens and stay for the fade-out.
+  const [seen, setSeen] = useState(false);
+  useEffect(() => { if (open) setSeen(true); }, [open]);
   const now = Date.now();
   const subject = study.subjects.find((s) => s.id === subjectId) ?? null;
 
@@ -86,7 +90,7 @@ export function StudyHome({ open, study, notebooks, ai, info, onChange, onClose,
         <button className="btn ghost" onClick={onClose}><Icon name="pen" size={16} />Back to the page</button>
       </header>
 
-      <main className="study-main">
+      {seen && <main className="study-main">
         {subject ? (
           <SubjectView subject={subject} now={now} onBack={() => setSubjectId(null)} onToggle={(t) => toggle(subject, t)} onStudy={(t) => onStudy(subject.name, t.title)}
             onRemove={() => removeSubject(subject)} onSyllabus={() => setAdding(true)} />
@@ -192,7 +196,7 @@ export function StudyHome({ open, study, notebooks, ai, info, onChange, onClose,
             </section>
           </>
         )}
-      </main>
+      </main>}
 
       <SyllabusDialog open={adding} ai={ai} info={info} onClose={() => setAdding(false)}
         onDone={(r) => {

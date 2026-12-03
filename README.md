@@ -10,6 +10,8 @@ Inspired by the winning project at the tech.europe × Google DeepMind hackathon 
 
 ## See it working
 
+**Try it live: [margin-ai-tutor.vercel.app](https://margin-ai-tutor.vercel.app)** (paste a free Gemini key in Settings if the demo key has run out for the day).
+
 **[Watch the 70-second demo](demo/margin-demo.mp4)** (with sound). Every answer in it is live output from Gemini, nothing staged.
 
 | | |

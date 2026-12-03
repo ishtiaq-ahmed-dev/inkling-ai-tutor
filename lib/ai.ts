@@ -125,7 +125,7 @@ export const callOpenAI: Adapter = async (c) => {
   if (c.image) content.push({ type: "image_url", image_url: { url: `data:image/jpeg;base64,${c.image}` } });
   const headers: Record<string, string> = { "content-type": "application/json" };
   if (c.key) headers.authorization = `Bearer ${c.key}`;
-  if (c.provider.id === "openrouter") headers["x-title"] = "Margin";
+  if (c.provider.id === "openrouter") headers["x-title"] = "Inkling";
   const url = `${trimSlash(c.base)}/chat/completions`;
   const ms = left(c.deadline, c.provider.local ? 180_000 : 50_000);
   const make = (json: boolean) => JSON.stringify({

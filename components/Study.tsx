@@ -86,7 +86,7 @@ export function StudyHome({ open, study, notebooks, ai, info, onChange, onClose,
   return (
     <div ref={root} className={`study${open ? " open" : ""}`} aria-hidden={!open} inert={!open} role="dialog" aria-modal="true" aria-label="Study dashboard">
       <header className="study-bar">
-        <span className="brand"><span className="logo">M</span>Margin</span>
+        <span className="brand"><span className="logo">I</span>Inkling</span>
         <button className="btn ghost" onClick={onClose}><Icon name="pen" size={16} />Back to the page</button>
       </header>
 

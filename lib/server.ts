@@ -17,7 +17,7 @@ export function cloudProvider(id: unknown): Provider | null {
 export const defaultModel = (p: Provider) => (p.id === "gemini" && process.env.GEMINI_MODEL) || p.model;
 
 // Gemini's free tier is often overloaded, so the default model falls back through these.
-export const GEMINI_FALLBACKS = (process.env.GEMINI_FALLBACK_MODELS ?? "gemini-3.5-flash,gemini-2.5-flash,gemini-flash-lite-latest")
+export const GEMINI_FALLBACKS = (process.env.GEMINI_FALLBACK_MODELS ?? "gemini-flash-lite-latest,gemini-flash-latest,gemini-3.5-flash")
   .split(",").map((m) => m.trim()).filter(Boolean);
 
 export const serverKeys = () => Object.fromEntries(PROVIDERS.filter((p) => p.env).map((p) => [p.id, Boolean(process.env[p.env!])]));

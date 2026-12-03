@@ -190,9 +190,9 @@ export function SettingsDialog({ open, value, onChange, onClose, info }: {
 
           {p.local && (
             <p className="muted tiny">
-              {p.id === "ollama" && <>Install <a href="https://ollama.com/download" target="_blank" rel="noreferrer">Ollama</a> and that&apos;s it: Margin starts it when needed and picks a model that can see images. Type a model name and press Download to get another one. </>}
-              Your page goes straight from this browser to that server; nothing passes through Margin&apos;s server.
-              If Margin is running on a website instead of your own computer, allow it on the model server first
+              {p.id === "ollama" && <>Install <a href="https://ollama.com/download" target="_blank" rel="noreferrer">Ollama</a> and that&apos;s it: Inkling starts it when needed and picks a model that can see images. Type a model name and press Download to get another one. </>}
+              Your page goes straight from this browser to that server; nothing passes through Inkling&apos;s server.
+              If Inkling is running on a website instead of your own computer, allow it on the model server first
               (Ollama: set <code>OLLAMA_ORIGINS</code> to this site&apos;s address and restart it).
             </p>
           )}

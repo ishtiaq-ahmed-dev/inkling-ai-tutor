@@ -2,9 +2,9 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Margin: the tutor in your notebook",
-    short_name: "Margin",
-    description: "Write, drop in your homework, and ask out loud. Margin helps right on the page.",
+    name: "Inkling: the tutor in your notebook",
+    short_name: "Inkling",
+    description: "Write, drop in your homework, and ask out loud. Inkling helps with any subject, right on the page.",
     start_url: "/",
     display: "standalone",
     orientation: "any",

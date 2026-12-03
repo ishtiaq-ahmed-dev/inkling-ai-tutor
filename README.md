@@ -1,8 +1,10 @@
-# Margin
+# Inkling
 
-A math tutor that lives in your notebook.
+A tutor for every subject that lives in your notebook.
 
-The usual way to get AI help with homework is screenshot, AirDrop, upload, type out the question, repeat. Margin cuts all of that. You write on the page like normal, drop in your problem sheet, and when you get stuck you just say it out loud: *"how do I start the first one?"* It looks at what's on your screen, answers in a voice, and helps right there on the page. It finishes a line of working in handwriting, circles the mistake, or sketches a graph.
+The usual way to get AI help with homework is screenshot, AirDrop, upload, type out the question, repeat. Inkling cuts all of that. You write on the page like normal, drop in your worksheet, and when you get stuck you just say it out loud: *"how do I start the first one?"* It looks at what's on your screen, answers in a voice, and helps right there on the page.
+
+It teaches any subject: maths, physics, chemistry, biology, English and other languages, history, geography, economics, computer science. It finishes a line of working in handwriting, corrects a sentence, circles a wrong date or an unbalanced equation, explains the idea behind the answer, or sketches an exact graph.
 
 It listens in the background but stays quiet unless you're actually asking for help. Talk to your friend, mutter at the problem, read the question aloud; it won't butt in.
 
@@ -12,7 +14,7 @@ Inspired by the winning project at the tech.europe × Google DeepMind hackathon 
 
 **Try it live: [margin-ai-tutor.vercel.app](https://margin-ai-tutor.vercel.app)** (paste a free Gemini key in Settings if the demo key has run out for the day).
 
-**[Watch the 70-second demo](demo/margin-demo.mp4)** (with sound). Every answer in it is live output from Gemini, nothing staged.
+**[Watch the demo video](demo/inkling-demo.mp4)** (with sound). Every answer in it is live output from Gemini, nothing staged.
 
 | | |
 |---|---|
@@ -29,6 +31,7 @@ Inspired by the winning project at the tech.europe × Google DeepMind hackathon 
 - **Palm rejection.** Once you've used a stylus, fingers only scroll and zoom.
 - **Drop in your homework.** PDFs and images go straight onto the page (drag and drop, paste, or the import button). Write right on top of them.
 - **Ask out loud.** Turn on the mic and it listens in the background, or hold the wave button to talk directly. You can also just type.
+- **Every subject.** Grammar and spelling, chemical equations, dates and facts, essays, proofs: if it's on the page, it can check it and explain it.
 - **Help on the page:**
   - *finishes your working* in handwriting, right after your `=` sign
   - *flags mistakes* with a red circle and a short note
@@ -93,17 +96,17 @@ Keys can live in two places. Keys in `.env.local` on the server are used by ever
    ```bash
    ollama pull gemma3:12b
    ```
-3. That's it. If you haven't added any API key, Margin finds Ollama by itself, starts it if it's switched off, picks the biggest model that can see images and comfortably fits (under 10 GB), and loads it into memory so the first question isn't slow. You can still choose a different model in Settings, or type a model name there and press **Download**.
+3. That's it. If you haven't added any API key, Inkling finds Ollama by itself, starts it if it's switched off, picks the biggest model that can see images and comfortably fits (under 10 GB), and loads it into memory so the first question isn't slow. You can still choose a different model in Settings, or type a model name there and press **Download**.
 
-The page goes straight from your browser to Ollama. Nothing passes through Margin's server, and nothing leaves your machine.
+The page goes straight from your browser to Ollama. Nothing passes through Inkling's server, and nothing leaves your machine.
 
 Be realistic about size. Small models (4B) are fast but sloppy at reading handwriting and placing marks. 12B and up is where it gets useful, and they need a decent GPU. On an RTX 5070 Ti, gemma3:12b answers in about 4 seconds once it's loaded. Cloud models are still noticeably better at this task.
 
-If Margin is running on a website instead of on your own computer, Ollama has to allow that site first. Set `OLLAMA_ORIGINS=https://your-site` and restart Ollama.
+If Inkling is running on a website instead of on your own computer, Ollama has to allow that site first. Set `OLLAMA_ORIGINS=https://your-site` and restart Ollama.
 
 ### Voice with models that can't hear
 
-Only Gemini takes audio directly. With any other AI, Margin first turns your speech into words. **Settings → Voice → Turning speech into words** picks how, and *Automatic* chooses the first one that works:
+Only Gemini takes audio directly. With any other AI, Inkling first turns your speech into words. **Settings → Voice → Turning speech into words** picks how, and *Automatic* chooses the first one that works:
 
 1. That provider's own transcription (OpenAI, Groq)
 2. Gemini, if there's a Gemini key
@@ -114,7 +117,7 @@ There's also **Local Whisper server**, for any OpenAI-compatible `/audio/transcr
 
 ### About free tiers
 
-Google's free tier currently allows roughly 20 requests per model per day. Margin spreads requests across a few Flash models, so you get more than that. Background listening, though, sends one request every time it hears you finish a sentence, even when it decides not to answer. On a free key, hold-to-talk or typing makes the allowance last much longer.
+Google's free tier currently allows roughly 20 requests per model per day. Inkling spreads requests across a few Flash models, so you get more than that. Background listening, though, sends one request every time it hears you finish a sentence, even when it decides not to answer. On a free key, hold-to-talk or typing makes the allowance last much longer.
 
 ## Using it on an iPad, iPhone or Android
 
@@ -172,8 +175,8 @@ pen + voice ──► canvas (Next.js / React) ──► /api/tutor ──► Ge
 - **"The mic only works over HTTPS".** See [the iPad section](#using-it-on-an-ipad-iphone-or-android).
 - **It never answers when I talk.** Check the status pill. It should say *Listening* and flicker to *Hearing you* while you speak. If it doesn't, raise the mic sensitivity in Settings. If it hears you but decides you weren't talking to it, the card shows *(not for me)*. Ask more directly, or hold the wave button, which always gets an answer.
 - **It talks over itself / hears its own voice.** It mutes the mic while it's speaking. Headphones fix the rest.
-- **"… is swamped" / "today's free quota".** Free tiers get overloaded at busy times. For Gemini, Margin automatically falls back to other Flash models. If they're all busy, wait a minute or switch provider. The quota message means the daily free allowance is gone.
-- **"Can't reach Ollama".** Margin starts Ollama itself when it runs on the same computer. If that fails, open the Ollama app (or run `ollama serve`). If Margin is on a website, see `OLLAMA_ORIGINS` above.
+- **"… is swamped" / "today's free quota".** Free tiers get overloaded at busy times. For Gemini, Inkling automatically falls back to other Flash models. If they're all busy, wait a minute or switch provider. The quota message means the daily free allowance is gone.
+- **"Can't reach Ollama".** Inkling starts Ollama itself when it runs on the same computer. If that fails, open the Ollama app (or run `ollama serve`). If Inkling is on a website, see `OLLAMA_ORIGINS` above.
 - **"… can't look at images".** That model is text-only. Pick a vision model (for Ollama: `gemma3`, `qwen2.5vl`, `llama3.2-vision`).
 - **No voice on iPhone.** Turn off silent mode. iOS mutes web speech when the ringer switch is off.
 

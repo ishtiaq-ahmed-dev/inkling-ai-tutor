@@ -1,4 +1,4 @@
-// Every AI service Margin can talk to. Shared by the server and the browser, so no secrets in here.
+// Every AI service Inkling can talk to. Shared by the server and the browser, so no secrets in here.
 
 export type ProviderId = "gemini" | "openai" | "anthropic" | "openrouter" | "groq" | "xai" | "mistral" | "ollama" | "lmstudio" | "custom";
 
@@ -23,9 +23,10 @@ export type Provider = {
 
 export const PROVIDERS: Provider[] = [
   {
+    // 2.5 Flash is the quickest Gemini that reliably answers on the free tier; newer ones are the fallbacks
     id: "gemini", name: "Google Gemini", protocol: "gemini", base: "https://generativelanguage.googleapis.com/v1beta",
-    audio: true, model: "gemini-flash-latest", env: "GEMINI_API_KEY", keyUrl: "https://aistudio.google.com/apikey",
-    suggestions: ["gemini-flash-latest", "gemini-3.5-flash", "gemini-2.5-flash", "gemini-flash-lite-latest"],
+    audio: true, model: "gemini-2.5-flash", env: "GEMINI_API_KEY", keyUrl: "https://aistudio.google.com/apikey",
+    suggestions: ["gemini-2.5-flash", "gemini-flash-latest", "gemini-3.5-flash", "gemini-flash-lite-latest"],
     blurb: "Hears you directly and is great at pointing at things on the page. Has a free tier.",
   },
   {

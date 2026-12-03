@@ -1,8 +1,8 @@
 {
-  "name": "margin",
+  "name": "inkling",
   "version": "0.1.0",
   "private": true,
-  "description": "A math tutor that lives in your notebook. Write, ask out loud, get help in the margin.",
+  "description": "A tutor for every subject that lives in your notebook. Write, ask out loud, get help right on the page.",
   "scripts": {
     "dev": "next dev",
     "dev:https": "next dev --experimental-https --hostname 0.0.0.0",

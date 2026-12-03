@@ -1,4 +1,4 @@
-// Starts Ollama when Margin runs on the student's own computer and Ollama is installed but switched off.
+// Starts Ollama when Inkling runs on the student's own computer and Ollama is installed but switched off.
 import { spawn } from "node:child_process";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
@@ -31,7 +31,7 @@ export async function POST(req: Request) {
   try {
     const child = spawn(/*turbopackIgnore: true*/ ollamaBin(), ["serve"], { detached: true, stdio: "ignore", windowsHide: true });
     await new Promise((ok, fail) => { child.once("spawn", ok); child.once("error", fail); });
-    child.unref(); // keeps running after Margin stops, same as opening the Ollama app
+    child.unref(); // keeps running after Inkling stops, same as opening the Ollama app
   } catch {
     return Response.json({ state: "missing" });
   }

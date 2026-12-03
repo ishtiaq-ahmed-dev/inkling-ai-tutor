@@ -243,7 +243,7 @@ export default function Notebook() {
 
   /** No key for the chosen AI: fall back to Ollama on this computer if it's installed (starting it if it's off). */
   const switchToLocal = async (s: Settings): Promise<Settings | null> => {
-    // Only when Margin itself runs on this computer. A hosted copy can't reach the visitor's localhost (the browser
+    // Only when Inkling itself runs on this computer. A hosted copy can't reach the visitor's localhost (the browser
     // blocks it), and quietly probing it would just leave an error in the console.
     if (!["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) return null;
     const state = await wakeOllama(s);
@@ -918,10 +918,21 @@ export default function Notebook() {
         </div>
 
         {!hasKey && info !== null ? (
-          <div className="setup">
-            <p>I need a {prov.name} API key to see your page{prov.id === "gemini" ? ". It's free" : ""}. Or pick a model that runs on your own computer.</p>
-            <button className="btn" onClick={() => setSettingsOpen(true)}>Set up</button>
-          </div>
+          <form className="setup" onSubmit={(e) => {
+            e.preventDefault();
+            const key = String(new FormData(e.currentTarget).get("key") ?? "").trim();
+            if (key) { updateSettings({ ...settings, keys: { ...settings.keys, [prov.id]: key } }); setToast(`Saved. ${prov.name} is ready, so ask away.`); }
+          }}>
+            <p>Paste your {prov.name} API key to get started{prov.id === "gemini" ? ". It's free and takes a minute" : ""}. It stays on this device.</p>
+            <span className="inline">
+              <input name="key" type="password" autoComplete="off" spellCheck={false} placeholder={`${prov.name} API key`} aria-label={`${prov.name} API key`} />
+              <button className="btn" type="submit">Save</button>
+            </span>
+            <small className="muted">
+              {prov.keyUrl && <><a href={prov.keyUrl} target="_blank" rel="noreferrer">Get a free key</a> · </>}
+              <button type="button" className="linkish" onClick={() => setSettingsOpen(true)}>Use Claude, OpenAI or another AI</button>
+            </small>
+          </form>
         ) : (
           <>
             {heard && <p className={`heard${heard.forMe ? "" : " not-me"}`}>{heard.forMe ? "You: " : "Heard: "}&ldquo;{heard.text}&rdquo;{!heard.forMe && <em> (not for me)</em>}</p>}
@@ -933,7 +944,7 @@ export default function Notebook() {
 
         {showHistory && turns.length > 0 && (
           <ol className="history">
-            {turns.map((t, i) => <li key={i} className={t.who}><b>{t.who === "you" ? "You" : "Margin"}</b> {t.text}{t.model && <small className="model"> · {t.model}</small>}</li>)}
+            {turns.map((t, i) => <li key={i} className={t.who}><b>{t.who === "you" ? "You" : "Inkling"}</b> {t.text}{t.model && <small className="model"> · {t.model}</small>}</li>)}
           </ol>
         )}
 

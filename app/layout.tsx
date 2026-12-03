@@ -5,10 +5,10 @@ import "./globals.css";
 const hand = Kalam({ weight: ["400", "700"], subsets: ["latin", "latin-ext"], variable: "--font-hand", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Margin",
-  description: "A math tutor that lives in your notebook. Write, drop in your homework, and just ask out loud.",
-  applicationName: "Margin",
-  appleWebApp: { capable: true, title: "Margin", statusBarStyle: "default" },
+  title: "Inkling",
+  description: "A tutor for every subject that lives in your notebook. Write, drop in your homework, and just ask out loud.",
+  applicationName: "Inkling",
+  appleWebApp: { capable: true, title: "Inkling", statusBarStyle: "default" },
   icons: { icon: "/icon.svg", apple: "/apple-touch-icon.png" },
   formatDetection: { telephone: false },
 };

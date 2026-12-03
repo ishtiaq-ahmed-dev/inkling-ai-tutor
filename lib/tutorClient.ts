@@ -136,7 +136,7 @@ export async function testConnection(ai: AiSettings, info: ServerInfo | null): P
 const ollamaRoot = (ai: AiSettings) => baseFor(ai, "ollama").replace(/\/v1\/?$/, "");
 export type WakeState = "running" | "started" | "missing" | "remote" | "slow" | "off";
 
-/** Is Ollama answering? If not, and it's on this computer, ask Margin's server to start it. */
+/** Is Ollama answering? If not, and it's on this computer, ask Inkling's server to start it. */
 export async function wakeOllama(ai: AiSettings): Promise<WakeState> {
   const root = ollamaRoot(ai);
   try { if ((await fetch(`${root}/api/version`, { signal: AbortSignal.timeout(1500) })).ok) return "running"; } catch { /* off */ }

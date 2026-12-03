@@ -243,6 +243,9 @@ export default function Notebook() {
 
   /** No key for the chosen AI: fall back to Ollama on this computer if it's installed (starting it if it's off). */
   const switchToLocal = async (s: Settings): Promise<Settings | null> => {
+    // Only when Margin itself runs on this computer. A hosted copy can't reach the visitor's localhost (the browser
+    // blocks it), and quietly probing it would just leave an error in the console.
+    if (!["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) return null;
     const state = await wakeOllama(s);
     if (state !== "running" && state !== "started") return null;
     const seen = await ollamaVisionModels(s);

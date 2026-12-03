@@ -7,9 +7,9 @@ import { B64, GEMINI_FALLBACKS, MODEL_RE, bad, cloudProvider, defaultModel, keyF
 export const runtime = "nodejs";
 export const maxDuration = 60;
 
-export async function GET() {
+export async function GET(req: Request) {
   return Response.json({
-    serverKeys: serverKeys(),
+    serverKeys: serverKeys(req),
     defaults: Object.fromEntries(PROVIDERS.map((p) => [p.id, defaultModel(p)])),
   });
 }

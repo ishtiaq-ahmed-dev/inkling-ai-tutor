@@ -150,6 +150,7 @@ export function SettingsDialog({ open, value, onChange, onClose, info }: {
                 <span>API key {p.keyUrl && <a href={p.keyUrl} target="_blank" rel="noreferrer">get one</a>}</span>
                 <input type="password" autoComplete="off" spellCheck={false} value={value.keys[p.id] ?? ""} onChange={(e) => setFor("keys", p.id, e.target.value.trim())}
                   placeholder={serverHas ? "The server already has one. Optional." : "Paste your key"} aria-label={`${p.name} API key`} />
+                <small className="muted">Saved only on this device, never on our server. Clear the box to remove it.</small>
               </label>
             )}
             {p.local && (

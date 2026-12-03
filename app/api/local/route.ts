@@ -2,11 +2,11 @@
 import { spawn } from "node:child_process";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
+import { onThisMachine } from "@/lib/server";
 
 export const runtime = "nodejs";
 
 const OLLAMA = "http://127.0.0.1:11434"; // fixed address: this route never fetches anything the browser picks
-const LOOPBACK = new Set(["localhost", "127.0.0.1", "[::1]", "::1"]);
 
 const up = () => fetch(`${OLLAMA}/api/version`, { signal: AbortSignal.timeout(1500) }).then((r) => r.ok, () => false);
 
@@ -22,9 +22,8 @@ function ollamaBin() {
 
 export async function POST(req: Request) {
   // Only for a request made on this machine, from this app's own page. Never on a hosted deploy.
-  const url = new URL(req.url);
   const origin = req.headers.get("origin");
-  if (process.env.VERCEL || !LOOPBACK.has(url.hostname) || (origin && new URL(origin).host !== url.host))
+  if (!onThisMachine(req) || (origin && new URL(origin).host !== req.headers.get("host")))
     return Response.json({ state: "remote" });
 
   if (await up()) return Response.json({ state: "running" });

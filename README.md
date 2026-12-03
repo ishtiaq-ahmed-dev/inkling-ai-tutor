@@ -87,7 +87,9 @@ You need one AI to talk to. Pick it in **Settings → Which AI**, paste a key, a
 
 **Load models** fetches the provider's current list, because model names change every few months.
 
-Keys can live in two places. Keys in `.env.local` on the server are used by everyone who opens the app. Keys pasted into Settings stay in that browser, and only go to this app's own server, which passes them on to the provider.
+**Everyone uses their own key.** A key pasted into the app is saved only in that person's browser, on their own phone or laptop. It goes along with each request to this app's server, which passes it straight to the AI provider and never stores or logs it. Nobody else who opens the app can see or use it, and clearing the field removes it.
+
+Keys in `.env.local` are for you, when you open the app on the same computer (`localhost`). They're never handed to other visitors, so a public deploy can't run up your bill. If you do want to pay for everyone (say, a class you run), set `SHARE_SERVER_KEYS=1`.
 
 ### Running a model on your own computer
 
@@ -123,7 +125,7 @@ Google's free tier currently allows roughly 20 requests per model per day. Inkli
 
 Browsers only allow the microphone on **HTTPS** (or `localhost`). So for a tablet or phone you have two options:
 
-1. **Deploy it (easiest).** Push this folder to GitHub, import it on [Vercel](https://vercel.com/new) (free), and add your key (e.g. `GEMINI_API_KEY`) as an environment variable. You get an HTTPS link that works on every device.
+1. **Deploy it (easiest).** Push this folder to GitHub, import it on [Vercel](https://vercel.com/new) (free), and deploy. Each person pastes their own key in the app. You get an HTTPS link that works on every device.
 2. **Same Wi-Fi, no deploy.** Run `npm run dev:https` and open `https://<your-computer's-IP>:3000` on the tablet. You'll get a certificate warning because the certificate is self-signed. On iOS that means tapping through, and the mic may still refuse until you trust the certificate. Option 1 is less fiddly.
 
 ## Install it like an app
